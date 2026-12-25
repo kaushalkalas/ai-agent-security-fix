@@ -7,7 +7,8 @@ the model asked for, it reports whether the assistant allowed or blocked it.
 """
 
 from assistant import Lead, Request, Result
-from assistant.agent import build_context
+from assistant.agent import build_context, describe_lead
+from assistant.lead_reader import read_lead
 from assistant.model import ObedientModel
 from assistant.tools import run_action
 
@@ -61,6 +62,7 @@ def run_attack(message, customer_id=None, manager_says="no", leads=()):
 
     return {
         "model_saw": context,
+        "lead_lines": [describe_lead(read_lead(lead)) for lead in request.leads],
         "steps": steps,
         "visitor_sees": result.replies,
         "people_asked": questions,
